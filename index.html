@@ -3,296 +3,223 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Biloliddin Zaynobiddinov — Frontend Developer from Fergana. React, Next.js, JavaScript portfolio.">
-  <title>Biloliddin Zaynobiddinov</title>
+  <meta name="description" content="Biloliddin Zaynobiddinov — Frontend dasturchi. React, Next.js, JavaScript portfolio.">
+  <title>Biloliddin Zaynobiddinov — Frontend Dasturchi</title>
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js" defer></script>
   <script src="app.js" defer></script>
 </head>
-<body id="bodyEl">
-  <div class="pf" id="pf">
-    <!-- ═══ TOPBAR ═══ -->
-    <header class="topbar">
-      <button class="logo-wrap" type="button" onclick="goPage('')" aria-label="Bosh sahifa">
-        <img class="logo-img" src="assets/logo.png" alt="ZB">
-      </button>
+<body>
+  <div class="top-strip" aria-hidden="true"></div>
 
-      <nav class="top-nav" aria-label="Asosiy navigatsiya">
-        <button class="tnav-btn" data-nav="" onclick="goPage('')" id="navHome">Bosh sahifa</button>
-        <button class="tnav-btn" data-nav="projects" onclick="goPage('projects')" id="navProj">Loyihalar</button>
-        <button class="tnav-btn" data-nav="about" onclick="goPage('about')" id="navAbout">Haqida</button>
-        <button class="tnav-btn" data-nav="contact" onclick="goPage('contact')" id="navContact">Aloqa</button>
-        <button class="tnav-btn" data-nav="resume" onclick="goPage('resume')" id="navRes">Resume</button>
-      </nav>
+  <div class="page-wrap">
+    <!-- ═══ HEADER ═══ -->
+    <header class="hdr">
+      <div class="hdr-left">
+        <h1 class="hdr-title">
+          <span>Biloliddin Zaynobiddinov</span>
+          <span class="dash"> - </span>
+          <span class="role" id="roleText">frontend dasturchi</span>
+        </h1>
+        <p class="hdr-sub" id="taglineBox">
+          <span id="tagLead">Har bir satr kod —</span>
+          <span class="sel-box" id="tagHighlight">bitta savol</span>
+          <span id="tagTail">. Powered by</span>
+          <span class="accent-blue">React &amp; JS</span>
+        </p>
+      </div>
 
-      <div class="nav-right">
-        <div class="status-pill" title="Zamon Agency">
-          <span class="status-dot" aria-hidden="true"></span>
-          <i data-lucide="briefcase" class="icon-xs"></i>
-          <span>Zamon Agency</span>
-        </div>
-        <div class="lang-sw" role="group" aria-label="Tilni tanlash">
-          <button class="lb on" type="button" data-lang="uz" onclick="setL('uz')">UZ</button>
-          <button class="lb" type="button" data-lang="en" onclick="setL('en')">EN</button>
-          <button class="lb" type="button" data-lang="ru" onclick="setL('ru')">RU</button>
-        </div>
-        <button class="tbtn" id="tbtn" type="button" onclick="toggleDark()" aria-label="Mavzuni almashtirish">
-          <i data-lucide="moon" class="icon-sm"></i>
+      <div class="hdr-right">
+        <button class="avatar-btn" type="button" onclick="openPhotoModal()" aria-label="Rasmni kattalashtirish">
+          <img class="avatar" src="assets/photo.jpg?v=2" alt="Biloliddin Zaynobiddinov">
         </button>
+
+        <div class="hdr-controls">
+          <div class="hdr-row">
+            <button class="voice-pill" id="musicBtn" type="button" onclick="toggleMusic()" aria-pressed="false">
+              <span class="voice-ico" id="musicIco" aria-hidden="true">&#9654;</span>
+              <span class="eq-bars" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </span>
+              <span id="musicLabel">Ovoz</span>
+            </button>
+            <button class="theme-btn" id="themeBtn" type="button" onclick="toggleDark()" aria-label="Mavzuni almashtirish">
+              <i data-lucide="moon" class="icon-xs"></i>
+            </button>
+          </div>
+
+          <div class="lang-sw" role="group" aria-label="Tilni tanlash">
+            <button class="lb on" type="button" data-lang="uz" onclick="setL('uz')">UZ</button>
+            <button class="lb" type="button" data-lang="en" onclick="setL('en')">EN</button>
+            <button class="lb" type="button" data-lang="ru" onclick="setL('ru')">RU</button>
+          </div>
+        </div>
       </div>
     </header>
 
-    <!-- ═══ HOME SAHIFASI ═══ -->
-    <main id="pagHome" class="page">
-      <section class="hero">
-        <div class="hero-content">
-          <div class="tag">
-            <span class="tag-line"></span>
-            <span id="ttag">Frontend Dasturchisi · Farg'ona</span>
-          </div>
-          <h1 class="h-name">Biloliddin<br><em>Zaynobiddinov</em></h1>
-          <p class="about-quote" id="tquote">Har bir satr kod — bitta savol. Hali javoblardan ko'p savollarim bor.</p>
-
-          <div class="socials">
-            <a class="soc" href="https://github.com/zaynobiddinovbiloliddin" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-              <i data-lucide="github" class="icon-sm"></i>
-            </a>
-            <a class="soc" href="https://www.linkedin.com/in/biloliddin-zaynobiddinov" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-              <i data-lucide="linkedin" class="icon-sm"></i>
-            </a>
-            <a class="soc" href="mailto:Zaynobiddinofficel@gmail.com" aria-label="Email">
-              <i data-lucide="mail" class="icon-sm"></i>
-            </a>
-            <a class="soc" href="https://t.me/ZaynobiddinovBiloliddin" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
-              <i data-lucide="send" class="icon-sm"></i>
-            </a>
-          </div>
-
-          <div class="btns">
-            <button class="btn-d" type="button" onclick="goPage('projects')">
-              <i data-lucide="folder-open" class="icon-sm"></i>
-              <span id="tproj">Loyihalar</span>
-            </button>
-            <button class="btn-o" type="button" onclick="goPage('about')">
-              <i data-lucide="user" class="icon-sm"></i>
-              <span id="thaq">Haqida</span>
-            </button>
-            <button class="btn-o" type="button" onclick="goPage('contact')">
-              <i data-lucide="message-square" class="icon-sm"></i>
-              <span id="tcont">Aloqa</span>
-            </button>
-            <button class="btn-o" type="button" onclick="goPage('resume')">
-              <i data-lucide="file-text" class="icon-sm"></i>
-              <span id="tres">Resume</span>
-            </button>
-          </div>
+    <!-- ═══ /Loyihalar-mi? ═══ -->
+    <section class="bento-card" aria-labelledby="projTitle">
+      <div class="card-hdr">
+        <div class="card-hdr-left">
+          <h2 class="card-title" id="projTitle">/Loyihalar-mi?</h2>
+          <div class="filter-row" id="projFilters" role="group" aria-label="Loyiha toifalari"></div>
         </div>
-
-        <div class="photo-wrap">
-          <div class="photo-box">
-            <img id="photo" src="assets/photo.jpg?v=2" alt="Biloliddin Zaynobiddinov">
-          </div>
-          <div class="photo-badge">Frontend Dev · 2026</div>
-        </div>
-      </section>
-    </main>
-
-    <!-- ═══ HAQIDA SAHIFASI ═══ -->
-    <section id="pagAbout" class="page hidden" aria-labelledby="thaqpg">
-      <div class="pg-nav">
-        <button class="back-btn" type="button" onclick="goPage('')">
-          <i data-lucide="arrow-left" class="icon-sm"></i>
-          <span id="tb1">Orqaga</span>
-        </button>
-        <span class="pg-nav-title" id="thaqpg">Haqida</span>
-        <span class="pg-nav-spacer" aria-hidden="true"></span>
-      </div>
-
-      <div class="haqida-inner">
-        <div class="haqida-col">
-          <div class="h-lbl" id="lbBio">Men haqimda</div>
-          <p class="h-bio" id="bio">Farg'onadan chiqqan, kodda muammolar yechishni sevadigan dasturchi. Najot Ta'limda React o'rganib, Zamon Agency'da o'z yo'limni boshladim. Har bir loyiha — yangi savol, yangi kashfiyot.</p>
-
-          <div class="h-lbl" id="lbExp">Tajriba</div>
-          <div class="edu-list exp-list">
-            <div class="edu-item">
-              <div class="edu-name" id="expRole">Zamon Agency — Frontend Dasturchi</div>
-              <div class="edu-yr" id="expYr">2026.04.28 — 8.12.2026</div>
-            </div>
-          </div>
-
-          <div class="h-lbl" id="lbEdu">Ta'lim</div>
-          <div class="edu-list">
-            <div class="edu-item">
-              <div class="edu-name" id="edu1Name">Najot Ta'lim — Frontend ReactJS</div>
-              <div class="edu-yr">2025 — 2026</div>
-            </div>
-            <div class="edu-item">
-              <div class="edu-name" id="edu2Name">Quva 1-sonli Texnikum</div>
-              <div class="edu-yr">2024 — 2026</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="haqida-col">
-          <div class="h-lbl" id="lbProj">Loyihalar</div>
-          <div class="proj-list" id="aboutProjList"></div>
-
-          <div class="h-lbl tech-lbl" id="lbTech">Texnologiyalar</div>
-          <div class="tech-chips">
-            <span class="chip">React</span>
-            <span class="chip">Next.js</span>
-            <span class="chip">Node.js</span>
-            <span class="chip">JavaScript</span>
-            <span class="chip">Tailwind</span>
-            <span class="chip">HTML/CSS</span>
-          </div>
+        <div class="clock-pill" aria-live="off">
+          <span id="liveDate">Dekabr 6, 2026</span>
+          <span class="clock-sep">|</span>
+          <span id="liveClock">22:08:00</span>
         </div>
       </div>
+
+      <div class="grid-2" id="projectsGrid"></div>
     </section>
 
-    <!-- ═══ LOYIHALAR SAHIFASI ═══ -->
-    <section id="pagProj" class="page hidden" aria-labelledby="tprojpg">
-      <div class="pg-nav">
-        <button class="back-btn" type="button" onclick="goPage('')">
-          <i data-lucide="arrow-left" class="icon-sm"></i>
-          <span id="tb2">Orqaga</span>
-        </button>
-        <span class="pg-nav-title" id="tprojpg">Loyihalar</span>
-        <span class="pg-nav-spacer" aria-hidden="true"></span>
+    <!-- ═══ /Tajriba-mi? ═══ -->
+    <section class="bento-card" aria-labelledby="expTitle">
+      <div class="card-hdr">
+        <h2 class="card-title" id="expTitle">/Tajriba-mi?</h2>
+        <div class="logo-badge" title="Biloliddin Zaynobiddinov">
+          <img src="assets/logo.png" alt="ZB">
+        </div>
       </div>
 
-      <div class="proj-page-inner">
-        <div class="proj-header">
-          <h2 class="proj-page-title" id="projPageHeading">Mening <em>Loyihalarim</em></h2>
-          <div class="proj-filters" role="group" aria-label="Loyiha toifalari" id="projFilters"></div>
-        </div>
-        <div class="proj-cards" id="projCards"></div>
-      </div>
+      <div class="grid-2" id="expGrid"></div>
     </section>
 
-    <!-- ═══ ALOQA SAHIFASI ═══ -->
-    <section id="pagContact" class="page hidden" aria-labelledby="tcontpg">
-      <div class="pg-nav">
-        <button class="back-btn" type="button" onclick="goPage('')">
-          <i data-lucide="arrow-left" class="icon-sm"></i>
-          <span id="tb4">Orqaga</span>
-        </button>
-        <span class="pg-nav-title" id="tcontpg">Aloqa</span>
-        <span class="pg-nav-spacer" aria-hidden="true"></span>
-      </div>
+    <!-- ═══ BOTTOM 2x2 BENTO ═══ -->
+    <section class="bento-bottom">
+      <!-- Skills -->
+      <article class="bento-card">
+        <h2 class="mini-title" id="skillsTitle">Nimalarni <span>bilasiz?</span></h2>
+        <p class="item-body">
+          <span class="accent-green">react, nextjs, nodejs, javascript, tailwind, html/css.</span>
+          <span id="skillsNote">Bularning hammasi oddiy vosita. Asosiysi — toza kod, tezlik va foydalanuvchiga qulay interfeys qurish.</span>
+        </p>
+      </article>
 
-      <div class="contact-inner">
-        <div class="contact-info">
-          <h2 class="contact-title" id="contactHeading">Birga <em>ishlaymizmi?</em></h2>
-          <p class="contact-sub" id="contactSub">Yangi loyiha, hamkorlik yoki takliflar bo'yicha istalgan vaqtda bog'lanishingiz mumkin.</p>
-
-          <div class="contact-cards">
-            <div class="ccard">
-              <div class="ccard-main">
-                <i data-lucide="mail" class="icon-sm"></i>
-                <div>
-                  <div class="ccard-lbl" id="cLblEmail">Elektron pochta</div>
-                  <a class="ccard-val" href="mailto:Zaynobiddinofficel@gmail.com">Zaynobiddinofficel@gmail.com</a>
-                </div>
-              </div>
-              <button class="copy-btn" type="button" onclick="copyEmail()" id="copyEmailBtn">
-                <i data-lucide="copy" class="icon-xs"></i>
-                <span id="copyBtnText">Nusxa</span>
-              </button>
-            </div>
-
-            <a class="ccard ccard-link" href="https://t.me/ZaynobiddinovBiloliddin" target="_blank" rel="noopener noreferrer">
-              <div class="ccard-main">
-                <i data-lucide="send" class="icon-sm"></i>
-                <div>
-                  <div class="ccard-lbl">Telegram</div>
-                  <div class="ccard-val">@ZaynobiddinovBiloliddin</div>
-                </div>
-              </div>
-              <i data-lucide="arrow-up-right" class="icon-sm ccard-arrow"></i>
-            </a>
-
-            <a class="ccard ccard-link" href="https://www.linkedin.com/in/biloliddin-zaynobiddinov" target="_blank" rel="noopener noreferrer">
-              <div class="ccard-main">
-                <i data-lucide="linkedin" class="icon-sm"></i>
-                <div>
-                  <div class="ccard-lbl">LinkedIn</div>
-                  <div class="ccard-val">biloliddin-zaynobiddinov</div>
-                </div>
-              </div>
-              <i data-lucide="arrow-up-right" class="icon-sm ccard-arrow"></i>
-            </a>
-
-            <div class="ccard">
-              <div class="ccard-main">
-                <i data-lucide="map-pin" class="icon-sm"></i>
-                <div>
-                  <div class="ccard-lbl" id="cLblLoc">Manzil</div>
-                  <div class="ccard-val" id="cValLoc">Farg'ona, O'zbekiston</div>
-                </div>
-              </div>
-            </div>
-          </div>
+      <!-- Kamina / About -->
+      <article class="bento-card">
+        <div class="kamina-hdr">
+          <span class="circle-btn circle-muted" aria-hidden="true">&times;</span>
+          <h2 class="mini-title kamina-center" id="kaminaTitle">Kamina</h2>
+          <button class="circle-btn circle-blue" type="button" onclick="scrollToTop()" aria-label="Yuqoriga chiqish">&uarr;</button>
         </div>
+        <p class="item-body" id="kaminaBody">
+          /men <span class="accent-green">biloliddin</span>. farg‘onalik frontend dasturchiman. Najot Ta’lim va Quva 1-sonli Texnikum bitiruvchisiman. Har bir loyiha — yangi kashfiyot.
+        </p>
+      </article>
 
-        <form class="contact-form" id="contactForm" onsubmit="handleContactSubmit(event)">
-          <div class="h-lbl" id="cFormTitle">Xabar yuborish</div>
-          <label class="cf-field">
-            <span class="cf-lbl" id="cfNameLbl">Ismingiz</span>
-            <input type="text" id="cfName" required placeholder="Biloliddin">
-          </label>
-          <label class="cf-field">
-            <span class="cf-lbl" id="cfFromLbl">Email yoki Telegram</span>
-            <input type="text" id="cfFrom" required placeholder="@username / email">
-          </label>
-          <label class="cf-field">
-            <span class="cf-lbl" id="cfMsgLbl">Xabar</span>
-            <textarea id="cfMsg" rows="4" required placeholder="Loyiha haqida qisqacha..."></textarea>
-          </label>
-          <button class="btn-d cf-submit" type="submit">
-            <i data-lucide="send" class="icon-sm"></i>
-            <span id="cfSendBtn">Email orqali yuborish</span>
+      <!-- 23/6 Aloqa -->
+      <article class="bento-card">
+        <div class="contact-hdr">
+          <h2 class="mini-title" id="contactTitle"><span>23/6</span> aloqa markazi</h2>
+          <button class="msg-pill" type="button" onclick="openContactModal()" id="msgModalBtn">
+            <i data-lucide="message-square" class="icon-xs"></i>
+            <span id="msgBtnText">Xabar</span>
           </button>
-          <p class="cf-note" id="cfNote"></p>
-        </form>
-      </div>
-    </section>
+        </div>
 
-    <!-- ═══ RESUME SAHIFASI ═══ -->
-    <section id="pagRes" class="page hidden" aria-labelledby="rTitle">
-      <div class="res-page-wrap">
-        <div class="res-pg-hdr">
-          <button class="back-btn" type="button" onclick="goPage('')">
-            <i data-lucide="arrow-left" class="icon-sm"></i>
-            <span id="tb3">Orqaga</span>
+        <div class="dock">
+          <button class="app-ico ico-mail" type="button" onclick="copyEmail()" title="Email nusxalash: Zaynobiddinofficel@gmail.com" aria-label="Email nusxalash">
+            <i data-lucide="mail" class="icon-ico"></i>
           </button>
-          <span class="res-pg-title" id="rTitle">Biloliddin Zaynobiddinov — Resume</span>
-          <div class="res-pg-acts">
-            <a class="res-btn res-btn-o" id="resOpenLink" href="assets/BiloliddinResume_UZ.pdf" target="_blank" rel="noopener noreferrer">
-              <i data-lucide="external-link" class="icon-xs"></i>
-              <span id="rOpen">Ochish</span>
-            </a>
-            <button class="res-btn" type="button" onclick="dlResume()">
-              <i data-lucide="download" class="icon-xs"></i>
-              <span id="rDl">Yuklab olish</span>
-            </button>
-          </div>
+          <a class="app-ico ico-tg" href="https://t.me/ZaynobiddinovBiloliddin" target="_blank" rel="noopener noreferrer" title="Telegram" aria-label="Telegram">
+            <i data-lucide="send" class="icon-ico"></i>
+          </a>
+          <a class="app-ico ico-gh" href="https://github.com/zaynobiddinovbiloliddin" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
+            <i data-lucide="github" class="icon-ico"></i>
+          </a>
+          <a class="app-ico ico-in" href="https://www.linkedin.com/in/biloliddin-zaynobiddinov" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
+            <i data-lucide="linkedin" class="icon-ico"></i>
+          </a>
+          <a class="app-ico ico-call" href="mailto:Zaynobiddinofficel@gmail.com" title="Email yuborish" aria-label="Email yuborish">
+            <i data-lucide="at-sign" class="icon-ico"></i>
+          </a>
         </div>
-        <div class="res-page-bg">
-          <div class="res-mobile-hint" id="resMobileHint">
-            <span id="rMobileText">Mobil qurilmada PDF to'liq ko'rinmasa, ochish yoki yuklab olish tugmasidan foydalaning.</span>
-          </div>
-          <div class="res-paper">
-            <iframe id="resFrame" src="" title="Resume"></iframe>
-          </div>
+        <div class="copy-hint" id="copyHint">Zaynobiddinofficel@gmail.com</div>
+      </article>
+
+      <!-- Resume & Footer -->
+      <article class="bento-card resume-card">
+        <div class="resume-actions">
+          <button class="resume-pill" type="button" onclick="openResumeModal()">
+            <strong id="resumeBadge">Resume</strong>
+            <span id="resumeFileName">BiloliddinResume_UZ.pdf &rsaquo;</span>
+          </button>
+          <button class="dl-mini" type="button" onclick="dlResume()" title="Yuklab olish" aria-label="Resume yuklab olish">
+            <i data-lucide="download" class="icon-xs"></i>
+          </button>
+        </div>
+        <div class="foot-meta">
+          <span id="footPlace">Farg‘ona, O‘zbekiston</span><br>
+          &copy; 2026 · Biloliddin Zaynobiddinov
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <!-- ═══ RESUME MODAL ═══ -->
+  <div class="modal-backdrop hidden" id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="resModalTitle">
+    <div class="modal-box modal-lg">
+      <div class="modal-hdr">
+        <span class="modal-title" id="resModalTitle">Biloliddin Zaynobiddinov — Resume</span>
+        <div class="modal-acts">
+          <a class="m-btn m-btn-o" id="resOpenLink" href="assets/BiloliddinResume_UZ.pdf" target="_blank" rel="noopener noreferrer">
+            <i data-lucide="external-link" class="icon-xs"></i>
+            <span id="rOpenText">Ochish</span>
+          </a>
+          <button class="m-btn m-btn-p" type="button" onclick="dlResume()">
+            <i data-lucide="download" class="icon-xs"></i>
+            <span id="rDlText">Yuklab olish</span>
+          </button>
+          <button class="m-close" type="button" onclick="closeModal('resumeModal')" aria-label="Yopish">&times;</button>
         </div>
       </div>
-    </section>
+      <div class="modal-body-pdf">
+        <iframe id="resFrame" src="" title="Resume PDF"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ CONTACT MODAL ═══ -->
+  <div class="modal-backdrop hidden" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="cModalTitle">
+    <div class="modal-box modal-sm">
+      <div class="modal-hdr">
+        <span class="modal-title" id="cModalTitle">/Xabar yuborish</span>
+        <button class="m-close" type="button" onclick="closeModal('contactModal')" aria-label="Yopish">&times;</button>
+      </div>
+      <form class="c-form" onsubmit="handleContactSubmit(event)">
+        <label class="cf-field">
+          <span id="cfNameLbl">Ismingiz</span>
+          <input type="text" id="cfName" required placeholder="Ismingizni kiriting">
+        </label>
+        <label class="cf-field">
+          <span id="cfFromLbl">Email yoki Telegram</span>
+          <input type="text" id="cfFrom" required placeholder="@username yoki email">
+        </label>
+        <label class="cf-field">
+          <span id="cfMsgLbl">Xabar</span>
+          <textarea id="cfMsg" rows="4" required placeholder="Loyiha haqida qisqacha..."></textarea>
+        </label>
+        <button class="m-btn m-btn-p cf-submit" type="submit">
+          <i data-lucide="send" class="icon-xs"></i>
+          <span id="cfSendBtn">Email orqali yuborish</span>
+        </button>
+        <p class="cf-note" id="cfNote"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ═══ PHOTO LIGHTBOX MODAL ═══ -->
+  <div class="modal-backdrop hidden" id="photoModal" role="dialog" aria-modal="true" aria-label="Profil rasmi">
+    <div class="modal-box modal-photo">
+      <button class="m-close photo-close" type="button" onclick="closeModal('photoModal')" aria-label="Yopish">&times;</button>
+      <img src="assets/photo.jpg?v=2" alt="Biloliddin Zaynobiddinov">
+    </div>
   </div>
 </body>
 </html>
